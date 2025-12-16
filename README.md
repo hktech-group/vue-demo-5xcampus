@@ -1,3 +1,16 @@
+# 弘寬&典新- vue3 教育訓練
+forked from [kaochenlong/vue-demo](https://github.com/kaochenlong/vue-demo)
+
+## 2025-11-25 課後練習
+- 完成 task 的增刪修 api
+- 增刪修動作完成後使用 pinia 觸發 task 清單重整
+- 使用 typescript 實作
+
+
+
+
+--------------------
+
 ![](references/images/PRs-welcome-brightgreen.svg)
 
 # Yet Another Simple TODO App Starter
