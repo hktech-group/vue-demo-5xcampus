@@ -1,31 +1,30 @@
 <script setup>
 import axios from 'axios';
 import { ref } from 'vue';
-import { UserStore } from '@/scripts/stores/UserStore';
 
-const store = UserStore()
+const emits = defineEmits(['login'])
 
 const email = ref("")
 const nickname = ref("")
 const password = ref("")
 
 async function SignUp() {
-  if (email.value != '' && nickname.value != '' && password.value != '') {
-    const userData = {
-      user: {
-        email: email.value,
-        nickname: nickname.value,
-        password: password.value
-      }
-    }
+  // if (email.value != '' && nickname.value != '' && password.value != '') {
+  //   const userData = {
+  //     user: {
+  //       email: email.value,
+  //       nickname: nickname.value,
+  //       password: password.value
+  //     }
+  //   }
 
-    try {
-      await axios.post('https://todoo.5xcamp.us/users', userData)
-      store.changeSection('login') // 換畫面
-    } catch (err) {
-      console.log(err);
-    }
-  }
+  //   try {
+  //     await axios.post('https://todoo.5xcamp.us/users', userData)
+  //     emits('login') // 換畫面
+  //   } catch (err) {
+  //     console.log(err);
+  //   }
+  // }
 }
 </script>
 
