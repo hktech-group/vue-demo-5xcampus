@@ -1,23 +1,33 @@
 <script setup>
-import { ref } from "vue"
+import { ref, onMounted  } from 'vue'
 import Login from "%/Login.vue"
 import SignUp from "%/SignUp.vue"
 import Task from "%/Task.vue"
 import TodoItem from "%/TodoItem.vue"
 import { UserStore } from '@/scripts/stores/UserStore';
+import { TaskStore } from '@/scripts/stores/TaskStore';  
 
 const store = UserStore()
-
-const todos = ref([])
+const taskStore = TaskStore()
+  
+// 當頁面載入時
+onMounted(async () => {
+  store.refreshData()
+  if (store.token != '') {
+    store.changeSection('task')
+    await taskStore.refreshList()
+    
+  }
+})
 
 const gotoLogin = () => store.changeSection("login")
 const gotoSignUp = () => store.changeSection('sign_up')
 
-const addTask = (task) => {
+/*const addTask = (task) => {
   if (task != '') {
     todos.value.unshift(task)
   }
-}
+}*/
 </script>
 
 <template>
@@ -62,7 +72,7 @@ const addTask = (task) => {
   <section class="todo-list">
     <ul class="items">
       <!-- item start -->
-      <TodoItem v-for="todo in todos" :todo="todo"></TodoItem>
+      <TodoItem v-for="todo in taskStore.todos" :todo="todo"></TodoItem>
       <!-- item end -->
     </ul>
   </section>

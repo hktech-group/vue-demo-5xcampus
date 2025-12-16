@@ -15,11 +15,22 @@ const UserStore = defineStore("user_store", () => {
     localStorage.setItem("__todo_email__", email)
   }
 
+  const refreshData = (): void => {
+    const storedToken = localStorage.getItem("__todo_token__")
+    const storedEmail = localStorage.getItem("__todo_email__")
+    if (storedToken) {
+      token.value = storedToken
+    }
+    if (storedEmail) {
+      email.value = storedEmail
+    }
+  }
+
   const changeSection = (state: SectionState): void => {
     section.value = state
   }
 
-  return { email, token, section, setUserData, changeSection }
+  return { email, token, section, setUserData, changeSection, refreshData }
 })
 
 export { UserStore }

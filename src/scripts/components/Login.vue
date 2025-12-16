@@ -8,6 +8,7 @@ const store = UserStore()
 const email = ref("")
 const password = ref("")
 
+
 async function Login() {
   if (email.value != '' && password.value != '') {
     const userData = {
